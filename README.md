@@ -406,4 +406,79 @@ Install:
 
 ### Clone
 
+```bash
+git clone git@github.com:boskotomicevic/Telecom-Charging-System-Simulator.git
+cd Telecom-Charging-System-Simulator
+```
+
+### Build the C simulator
+
+```bash
+cd c-simulator
+make
+```
+
+Run the simulator according to the available configuration.
+
+The generated binary records are then consumed by the Java mediation layer.
+
+### Run the Spring Boot application
+
+From the Java project:
+
+```bash
+./mvnw spring-boot:run
+```
+
+or:
+
+```bash
+mvn spring-boot:run
+```
+
+---
+
+## Development Goals
+
+This project was developed as a practical exploration of telecom backend systems and charging workflows.
+
+The main goals were to understand how different components of a telecom charging platform interact:
+
+```text
+Network Simulation
+        ↓
+CDR Generation
+        ↓
+Mediation
+        ↓
+Rating
+        ↓
+Charging
+        ↓
+Billing
+        ↓
+Invoice
+```
+
+The project also focuses on integrating low-level C components with a Java backend and relational database.
+
+---
+
+## Project Purpose
+
+This project is a **simulation and learning project** inspired by real-world telecom charging and billing architectures.
+
+It does not represent a production telecom network. Instead, it focuses on reproducing the core concepts involved in processing telecom usage records, applying charging rules, maintaining subscriber balances, and generating billing information.
+
+---
+
+## Author
+
+**Boško Tomićević**
+
+Computer Engineering student focused on backend development, Java/Spring Boot, databases, Linux, and systems programming.
+
+
+### Clone
+
 
