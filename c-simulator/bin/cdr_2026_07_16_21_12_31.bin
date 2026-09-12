@@ -1,0 +1,70 @@
+CALL RECORD
+Caller: 38164000003
+Callee: 38164000006
+StartTime: 1784229151
+Duration: 560
+Status: SUCCESS
+-------------------------
+CALL RECORD
+Caller: 38164000003
+Callee: 38164000005
+StartTime: 1784229151
+Duration: 443
+Status: FAILED
+-------------------------
+CALL RECORD
+Caller: 38164000003
+Callee: 38164000006
+StartTime: 1784229151
+Duration: 338
+Status: SUCCESS
+-------------------------
+CALL RECORD
+Caller: 38164000001
+Callee: 38164000009
+StartTime: 1784229151
+Duration: 108
+Status: SUCCESS
+-------------------------
+CALL RECORD
+Caller: 38164000003
+Callee: 38164000002
+StartTime: 1784229151
+Duration: 94
+Status: SUCCESS
+-------------------------
+CALL RECORD
+Caller: 38164000002
+Callee: 38164000008
+StartTime: 1784229151
+Duration: 266
+Status: DROPPED
+-------------------------
+CALL RECORD
+Caller: 38164000003
+Callee: 38164000004
+StartTime: 1784229151
+Duration: 389
+Status: SUCCESS
+-------------------------
+CALL RECORD
+Caller: 38164000007
+Callee: 38164000006
+StartTime: 1784229151
+Duration: 419
+Status: SUCCESS
+-------------------------
+CALL RECORD
+Caller: 38164000002
+Callee: 38164000009
+StartTime: 1784229151
+Duration: 266
+Status: SUCCESS
+-------------------------
+CALL RECORD
+Caller: 38164000005
+Callee: 38164000001
+StartTime: 1784229151
+Duration: 399
+Status: SUCCESS
+-------------------------

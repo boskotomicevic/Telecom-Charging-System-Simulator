@@ -1,0 +1,12 @@
+
+GET  /api/subscribers            → svi pretplatnici
+
+GET  /api/subscribers/{msisdn}   → jedan pretplatnik sa stanjem balansa
+
+GET  /api/calls/{msisdn}         → svi pozivi jednog pretplatnika
+
+GET  /api/sms/{msisdn}           → sve SMS poruke jednog pretplatnika
+
+GET  /api/data/{msisdn}          → sve data sesije jednog pretplatnika
+
+GET  /api/billing/{msisdn} 

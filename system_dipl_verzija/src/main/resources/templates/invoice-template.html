@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Invoice</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            color: #222;
+        }
+
+        .header {
+            display: table;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .header .company {
+            display: table-cell;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header .invoice-info {
+            display: table-cell;
+            text-align: right;
+        }
+
+        .subscriber-info {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        .subscriber-info div {
+            margin-bottom: 4px;
+        }
+
+        table.items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table.items-table thead {
+            display: table-header-group;
+        }
+
+        table.items-table th {
+            background-color: #2c3e50;
+            color: white;
+            text-align: left;
+            padding: 8px;
+            font-size: 11px;
+        }
+
+        table.items-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 11px;
+        }
+
+        table.items-table tr {
+            page-break-inside: avoid;
+        }
+
+        .total-row td {
+            font-weight: bold;
+            border-top: 2px solid #2c3e50;
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: #27ae60;
+            color: white;
+            border-radius: 3px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="company">Telecom Charging System</div>
+    <div class="invoice-info">
+        <div>Invoice #<span th:text="${invoice.id}">1</span></div>
+        <div th:text="${invoice.createdAt}">2026-09-10</div>
+    </div>
+</div>
+
+<div class="subscriber-info">
+    <div><strong>Subscriber:</strong> <span th:text="${invoice.subscriber.msisdn}">381601234567</span></div>
+    <div>
+        <strong>Period:</strong>
+        <span th:text="${invoice.periodStart}">2026-09-01</span> -
+        <span th:text="${invoice.periodEnd}">2026-10-01</span>
+    </div>
+    <div><strong>Status:</strong> <span class="status" th:text="${invoice.status}">CREATED</span></div>
+</div>
+
+<table class="items-table">
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th style="text-align: right;">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="item : ${invoice.lineItems}">
+            <td th:text="${item.eventType}">CALL</td>
+            <td th:text="${item.description}">Description</td>
+            <td style="text-align: right;" th:text="${item.amount}">0.00</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr class="total-row">
+            <td colspan="2">Total</td>
+            <td style="text-align: right;" th:text="${invoice.totalAmount}">0.00</td>
+        </tr>
+    </tfoot>
+</table>
+
+</body>
+</html>
